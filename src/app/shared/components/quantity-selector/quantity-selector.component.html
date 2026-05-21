@@ -1,0 +1,5 @@
+<div class="flex items-center space-x-3 bg-section p-1 rounded border border-border w-max">
+  <p-button icon="pi pi-minus" variant="text" severity="secondary" size="small" [disabled]="quantity <= 1" (onClick)="decrease()"></p-button>
+  <span class="w-6 text-center font-medium text-primary-text">{{ quantity }}</span>
+  <p-button icon="pi pi-plus" variant="text" severity="secondary" size="small" [disabled]="quantity >= max" (onClick)="increase()"></p-button>
+</div>

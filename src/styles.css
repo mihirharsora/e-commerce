@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "primeicons/primeicons.css";
+
+@layer base {
+  :root {
+    --app-primary: #2563EB;
+    --app-accent: #F59E0B;
+    --app-background: #F9FAFB;
+    --app-card: #FFFFFF;
+    --app-text: #111827;
+    --app-muted: #6B7280;
+    --app-border: #E5E7EB;
+    --app-destructive: #EF4444;
+
+    /* Override primeNG base colors */
+    --primary-color: var(--app-primary);
+    --surface-ground: var(--app-background);
+    --surface-section: var(--app-card);
+    --surface-card: var(--app-card);
+    --surface-border: var(--app-border);
+    --text-color: var(--app-text);
+    --text-color-secondary: var(--app-muted);
+  }
+
+  body {
+    background-color: var(--app-background);
+    color: var(--app-text);
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Tailwind v4 Design System Configuration */
+@theme {
+  --color-primary: var(--app-primary);
+  --color-accent: var(--app-accent);
+  --color-background: var(--app-background);
+  --color-card: var(--app-card);
+  --color-primary-text: var(--app-text);
+  --color-text: var(--app-text);
+  --color-muted: var(--app-muted);
+  --color-border: var(--app-border);
+  --color-destructive: var(--app-destructive);
+  --color-surface: var(--app-background);
+  --color-section: var(--app-card);
+  
+  --font-sans: "Inter", sans-serif;
+}
+
+/* ============================================================
+   PrimeNG Component Overrides
+   Force all PrimeNG primary-severity components to use our
+   global --app-primary color (#2563EB)
+   ============================================================ */
+:root {
+  /* Button */
+  --p-button-primary-background:        #2563EB;
+  --p-button-primary-border-color:      #2563EB;
+  --p-button-primary-color:             #ffffff;
+  --p-button-primary-hover-background:  #1d4ed8;
+  --p-button-primary-hover-border-color:#1d4ed8;
+  --p-button-primary-active-background: #1e40af;
+
+  /* Paginator */
+  --p-paginator-nav-button-selected-background: #2563EB;
+  --p-paginator-nav-button-selected-color:      #ffffff;
+  --p-paginator-nav-button-selected-border-color:#2563EB;
+
+  /* Checkbox / Radio checked */
+  --p-checkbox-checked-background:      #2563EB;
+  --p-checkbox-checked-border-color:    #2563EB;
+  --p-radiobutton-checked-background:   #2563EB;
+  --p-radiobutton-checked-border-color: #2563EB;
+
+  /* Focus ring */
+  --p-focus-ring-color:                 #2563EB;
+}

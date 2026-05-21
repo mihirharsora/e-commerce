@@ -1,0 +1,78 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+  <h1 class="text-3xl lg:text-4xl font-bold text-primary-text mb-8">Shopping Cart</h1>
+
+  @if (cartItems().length === 0) {
+    <div class="bg-surface border border-border rounded-2xl p-16 flex flex-col items-center justify-center text-center shadow-sm">
+      <div class="w-24 h-24 bg-section rounded-full flex items-center justify-center mb-6">
+        <i class="pi pi-shopping-bag text-5xl text-primary opacity-50"></i>
+      </div>
+      <h2 class="text-2xl font-bold text-primary-text mb-2">Your cart is empty</h2>
+      <p class="text-primary-text opacity-70 max-w-md mx-auto mb-8">Looks like you haven't added anything to your cart yet. Discover our premium collection!</p>
+      <p-button label="Continue Shopping" icon="pi pi-arrow-right" trailingIcon="true" size="large" routerLink="/products" severity="primary"></p-button>
+    </div>
+  } @else {
+    <div class="flex flex-col lg:flex-row gap-8">
+      
+      <!-- Cart Items List -->
+      <div class="w-full lg:w-2/3 space-y-4">
+        @for (item of cartItems(); track item.id) {
+          <div class="bg-surface border border-border rounded-xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-6 shadow-sm relative pr-12 sm:pr-6">
+            
+            <!-- Remove Button Mobile (Absolute Top Right) -->
+            <button class="sm:hidden absolute top-4 right-4 text-primary-text opacity-50 hover:text-red-500 transition-colors" (click)="removeItem(item.id)">
+              <i class="pi pi-trash text-lg"></i>
+            </button>
+
+            <!-- Image -->
+            <div class="w-24 h-24 sm:w-32 sm:h-32 bg-white rounded-lg border border-border flex-shrink-0 flex items-center justify-center p-2 cursor-pointer" [routerLink]="['/products', item.id]">
+              <img [src]="item.image" [alt]="item.title" class="object-contain h-full w-full mix-blend-multiply" />
+            </div>
+
+            <!-- Details -->
+            <div class="flex-grow min-w-0">
+              <span class="text-xs uppercase tracking-wider text-primary-text opacity-50">{{ item.category }} &bull; {{ item.brand }}</span>
+              <h3 class="text-base sm:text-lg font-bold text-primary-text leading-tight mt-1 mb-2 hover:text-primary cursor-pointer transition-colors" [routerLink]="['/products', item.id]">{{ item.title }}</h3>
+              <div class="text-primary-text font-medium">{{ item.price | currency }}</div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-6 mt-4 sm:mt-0 w-full sm:w-auto overflow-hidden">
+              <app-quantity-selector 
+                [quantity]="item.quantity" 
+                [max]="item.stock" 
+                (quantityChange)="updateQuantity(item.id, $event)">
+              </app-quantity-selector>
+              
+              <div class="hidden sm:block text-right min-w-[80px]">
+                <div class="font-bold text-primary-text text-lg">{{ (item.price * item.quantity) | currency }}</div>
+              </div>
+
+              <!-- Remove Button Desktop -->
+              <button class="hidden sm:block text-primary-text opacity-50 hover:text-red-500 transition-colors ml-4" (click)="removeItem(item.id)" title="Remove item">
+                 <i class="pi pi-trash text-xl"></i>
+              </button>
+            </div>
+
+            <!-- Mobile Subtotal -->
+            <div class="sm:hidden w-full flex justify-between items-center border-t border-border mt-2 pt-4">
+               <span class="text-sm font-medium opacity-70 text-primary-text">Subtotal</span>
+               <span class="font-bold text-primary-text text-lg">{{ (item.price * item.quantity) | currency }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Order Summary Card -->
+      <div class="w-full lg:w-1/3">
+        <app-order-summary
+          [subtotal]="subtotal()"
+          [tax]="tax()"
+          [shipping]="shipping()"
+          [total]="total()"
+          [freeShippingProgress]="freeShippingProgress()">
+        </app-order-summary>
+      </div>
+
+    </div>
+  }
+</div>

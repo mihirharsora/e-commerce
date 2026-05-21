@@ -1,0 +1,73 @@
+<!-- Navbar Container -->
+<nav class="bg-surface border-b border-border sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+      
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center cursor-pointer" routerLink="/">
+        <i class="pi pi-cart-plus text-primary text-2xl mr-2"></i>
+        <span class="text-xl font-bold text-primary-text tracking-tight">ShopEase</span>
+      </div>
+
+      <!-- Desktop Search Bar -->
+      <div class="hidden md:flex flex-1 items-center justify-center px-8">
+        <p-iconfield class="w-full max-w-lg">
+           <p-inputicon class="pi pi-search"></p-inputicon>
+           <input type="text" pInputText placeholder="Search for products, brands..." class="w-full" (input)="onSearchChange($event)" />
+        </p-iconfield>
+      </div>
+
+      <!-- Desktop Actions -->
+      <div class="hidden md:flex items-center space-x-6">
+        <button pButton text class="p-button-text p-button-plain" routerLink="/products">Shop</button>
+        
+        <p-overlayBadge [value]="cartCount()" severity="danger">
+          <p-button icon="pi pi-shopping-bag" variant="text" severity="secondary" rounded aria-label="Cart" routerLink="/cart"></p-button>
+        </p-overlayBadge>
+        
+        <div class="h-6 w-px bg-border"></div>
+        @if (currentUser(); as user) {
+          <div class="flex items-center space-x-3">
+            <img [src]="user.image" alt="Profile" class="w-8 h-8 rounded-full border border-border bg-surface" />
+            <span class="text-sm font-medium text-primary-text">{{ user.firstName }} {{ user.lastName }}</span>
+            <p-button icon="pi pi-sign-out" variant="text" severity="danger" rounded aria-label="Logout" (onClick)="authService.logout()"></p-button>
+          </div>
+        } @else {
+          <p-button label="Login" icon="pi pi-user" severity="primary" routerLink="/login"></p-button>
+        }
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="flex items-center md:hidden space-x-4">
+        <p-overlayBadge [value]="cartCount()" severity="danger">
+           <p-button icon="pi pi-shopping-bag" variant="text" severity="secondary" rounded aria-label="Cart" routerLink="/cart"></p-button>
+        </p-overlayBadge>
+        <p-button icon="pi pi-bars" variant="text" severity="secondary" rounded (onClick)="toggleMobileMenu()" aria-label="Menu"></p-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  @if (mobileMenuOpen()) {
+    <div class="md:hidden border-t border-border bg-surface px-4 py-4 space-y-4 shadow-lg absolute w-full">
+      <p-iconfield class="w-full">
+         <p-inputicon class="pi pi-search"></p-inputicon>
+         <input type="text" pInputText placeholder="Search products..." class="w-full" (input)="onSearchChange($event)" />
+      </p-iconfield>
+      
+      <div class="flex flex-col space-y-2 mt-4">
+        <p-button label="Shop Products" icon="pi pi-shopping-cart" variant="text" class="w-full justify-start p-0" routerLink="/products"></p-button>
+        
+        @if (currentUser(); as user) {
+          <div class="flex items-center space-x-3 p-2 my-2 bg-section rounded-md">
+             <img [src]="user.image" alt="Profile" class="w-8 h-8 rounded-full" />
+             <span class="text-sm font-medium text-primary-text">{{ user.firstName }}</span>
+          </div>
+          <p-button label="Logout" icon="pi pi-sign-out" severity="danger" variant="text" class="w-full justify-start p-0" (onClick)="authService.logout()"></p-button>
+        } @else {
+          <p-button label="Login / Sign Up" icon="pi pi-user" variant="text" class="w-full justify-start p-0" routerLink="/login"></p-button>
+        }
+      </div>
+    </div>
+  }
+</nav>

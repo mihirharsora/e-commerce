@@ -1,0 +1,207 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+  <h1 class="text-3xl font-bold text-primary-text mb-8">Checkout</h1>
+
+  <div class="flex flex-col lg:flex-row gap-12">
+    <!-- Main Content: Stepper -->
+    <div class="w-full lg:w-2/3">
+      
+      <!-- Progress Indicator -->
+      <div class="flex items-center justify-between mb-8 relative px-4">
+        <div class="absolute left-0 top-1/2 transform -translate-y-1/2 w-full h-1 bg-border -z-10"></div>
+        <div class="absolute left-0 top-1/2 transform -translate-y-1/2 h-1 bg-primary -z-10 transition-all duration-300" [style.width]="(activeStep() === 1 ? '0%' : activeStep() === 2 ? '50%' : '100%')"></div>
+
+        <!-- Step 1 Indicator -->
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold transition-colors duration-300" [ngClass]="activeStep() >= 1 ? 'bg-primary text-white border-none' : 'bg-surface border-2 border-border text-muted'">
+            <i class="pi pi-check" *ngIf="activeStep() > 1"></i>
+            <span *ngIf="activeStep() === 1">1</span>
+          </div>
+          <span class="text-xs font-bold mt-2" [ngClass]="activeStep() >= 1 ? 'text-primary' : 'text-muted'">Shipping</span>
+        </div>
+
+        <!-- Step 2 Indicator -->
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold transition-colors duration-300" [ngClass]="activeStep() >= 2 ? 'bg-primary text-white border-none' : 'bg-surface border-2 border-border text-muted'">
+             <i class="pi pi-check" *ngIf="activeStep() > 2"></i>
+             <span *ngIf="activeStep() <= 2">2</span>
+          </div>
+          <span class="text-xs font-bold mt-2" [ngClass]="activeStep() >= 2 ? 'text-primary' : 'text-muted'">Payment</span>
+        </div>
+
+        <!-- Step 3 Indicator -->
+        <div class="flex flex-col items-center">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold transition-colors duration-300" [ngClass]="activeStep() >= 3 ? 'bg-primary text-white border-none' : 'bg-surface border-2 border-border text-muted'">
+             <i class="pi pi-check" *ngIf="activeStep() >= 3"></i>
+             <span *ngIf="activeStep() < 3">3</span>
+          </div>
+          <span class="text-xs font-bold mt-2" [ngClass]="activeStep() >= 3 ? 'text-primary' : 'text-muted'">Confirmation</span>
+        </div>
+      </div>
+
+      
+      <!-- Custom Stepper built with Tailwind to ensure precise visual control matching the design system -->
+      <!-- Step 1: Shipping -->
+      @if (activeStep() === 1) {
+        <div class="bg-surface border border-border rounded-xl p-6 md:p-8 shadow-sm">
+          <div class="flex items-center mb-8">
+            <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold mr-3">1</div>
+            <h2 class="text-2xl font-bold text-primary-text">Shipping Information</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">First Name</label>
+              <input pInputText type="text" [(ngModel)]="shippingDetails.firstName" class="w-full" />
+            </div>
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">Last Name</label>
+              <input pInputText type="text" [(ngModel)]="shippingDetails.lastName" class="w-full" />
+            </div>
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">Email</label>
+              <input pInputText type="email" [(ngModel)]="shippingDetails.email" class="w-full" />
+            </div>
+            <div class="flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">Phone</label>
+              <input pInputText type="tel" [(ngModel)]="shippingDetails.phone" class="w-full" />
+            </div>
+          </div>
+
+          <div class="flex flex-col mb-6">
+             <label class="text-sm font-medium text-primary-text opacity-80 mb-2">Street Address</label>
+             <input pInputText type="text" [(ngModel)]="shippingDetails.address" class="w-full" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 mb-10">
+            <div class="col-span-1 flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">City</label>
+              <input pInputText type="text" [(ngModel)]="shippingDetails.city" class="w-full" />
+            </div>
+             <div class="col-span-1 flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">State</label>
+              <input pInputText type="text" [(ngModel)]="shippingDetails.state" class="w-full" />
+            </div>
+            <div class="col-span-1 flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">ZIP Code</label>
+              <input pInputText type="text" [(ngModel)]="shippingDetails.zip" class="w-full" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <p-button label="Continue to Payment" icon="pi pi-arrow-right" trailingIcon="true" size="large" (onClick)="goToPayment()"></p-button>
+          </div>
+        </div>
+      }
+
+      <!-- Step 2: Payment -->
+      @if (activeStep() === 2) {
+        <div class="bg-surface border border-border rounded-xl p-6 md:p-8 shadow-sm">
+          <div class="flex items-center mb-8">
+             <div class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold mr-3">2</div>
+             <h2 class="text-2xl font-bold text-primary-text">Payment Information</h2>
+          </div>
+
+          <!-- Payment Methods -->
+          <div class="flex space-x-6 mb-10 pb-8 border-b border-border text-primary-text">
+            <div class="flex items-center">
+              <p-radioButton name="pmethod" value="credit-card" [(ngModel)]="paymentMethod" inputId="cc"></p-radioButton>
+              <label for="cc" class="ml-2 flex items-center cursor-pointer"><i class="pi pi-credit-card mr-2 text-xl text-primary"></i> Credit Card</label>
+            </div>
+            <div class="flex items-center">
+              <p-radioButton name="pmethod" value="paypal" [(ngModel)]="paymentMethod" inputId="pp"></p-radioButton>
+              <label for="pp" class="ml-2 flex items-center cursor-pointer"><i class="pi pi-paypal mr-2 text-xl text-blue-600"></i> PayPal</label>
+            </div>
+            <div class="flex items-center">
+              <p-radioButton name="pmethod" value="apple-pay" [(ngModel)]="paymentMethod" inputId="ap"></p-radioButton>
+              <label for="ap" class="ml-2 flex items-center cursor-pointer"><i class="pi pi-apple mr-2 text-xl text-black"></i> Apple Pay</label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6 mb-6">
+            <div class="col-span-2 flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">Card Number</label>
+              <input pInputText type="text" placeholder="0000 0000 0000 0000" class="w-full font-mono" />
+            </div>
+            <div class="col-span-1 flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">Expiry Date</label>
+              <input pInputText type="text" placeholder="MM/YY" class="w-full font-mono" />
+            </div>
+             <div class="col-span-1 flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">CVV</label>
+              <input pInputText type="text" placeholder="123" class="w-full font-mono" />
+            </div>
+             <div class="col-span-2 flex flex-col">
+              <label class="text-sm font-medium text-primary-text opacity-80 mb-2">Cardholder Name</label>
+              <input pInputText type="text" class="w-full" />
+            </div>
+          </div>
+
+          <div class="flex mt-10 justify-between items-center">
+            <p-button label="Back" icon="pi pi-arrow-left" variant="text" (onClick)="activeStep.set(1)"></p-button>
+            <p-button label="Place Order" icon="pi pi-check" severity="success" size="large" (onClick)="placeOrder()"></p-button>
+          </div>
+        </div>
+      }
+
+      <!-- Step 3: Confirmation -->
+      @if (activeStep() === 3) {
+        <div class="bg-surface border border-border rounded-xl p-10 md:p-16 shadow-sm flex flex-col items-center justify-center text-center">
+          <div class="w-24 h-24 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mb-6">
+            <i class="pi pi-check text-5xl font-bold"></i>
+          </div>
+          <h2 class="text-3xl font-bold text-primary-text mb-4">Order Confirmed!</h2>
+          <p class="text-lg text-primary-text opacity-70 mb-4 max-w-md">Thank you for your purchase. We've received your order and are getting it ready to ship.</p>
+          <div class="bg-section px-6 py-3 rounded-lg mb-8 font-mono text-primary-text">
+            Order #: <span class="font-bold">{{ orderNumber }}</span>
+          </div>
+          <p-button label="Continue Shopping" icon="pi pi-shopping-bag" size="large" routerLink="/products"></p-button>
+        </div>
+      }
+
+    </div>
+
+    <!-- Right Column: Order Summary Sidebar -->
+    @if (activeStep() !== 3) {
+      <div class="w-full lg:w-1/3">
+        <div class="bg-section border border-border rounded-xl p-6 sticky top-24 shadow-sm">
+          <h3 class="text-xl font-bold text-primary-text mb-6">Order Summary</h3>
+          
+          <div class="flex gap-4 items-center mb-6 border-b border-border pb-6" *ngFor="let item of cartItems()">
+            <div class="w-16 h-16 bg-white border border-border rounded p-1 flex-shrink-0">
+               <img [src]="item.image" class="w-full h-full object-contain mix-blend-multiply" />
+            </div>
+            <div class="flex-grow min-w-0">
+              <h4 class="text-sm font-semibold text-primary-text truncate">{{ item.title }}</h4>
+              <div class="text-xs text-primary-text opacity-60 mt-1">Qty: {{ item.quantity }} &times; {{ item.price | currency }}</div>
+            </div>
+            <div class="font-medium text-sm text-primary-text">
+               {{ (item.price * item.quantity) | currency }}
+            </div>
+          </div>
+
+          <div class="space-y-3 mb-6 text-sm">
+            <div class="flex justify-between text-primary-text opacity-80">
+              <span>Subtotal</span>
+              <span>{{ subtotal() | currency }}</span>
+            </div>
+            <div class="flex justify-between text-primary-text opacity-80">
+              <span>Shipping</span>
+              <span>{{ shipping() === 0 ? 'Free' : (shipping() | currency) }}</span>
+            </div>
+            <div class="flex justify-between text-primary-text opacity-80">
+              <span>Tax</span>
+              <span>{{ tax() | currency }}</span>
+            </div>
+          </div>
+
+          <div class="border-t border-border pt-4">
+            <div class="flex justify-between text-xl font-bold text-primary-text">
+              <span>Total</span>
+              <span>{{ total() | currency }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

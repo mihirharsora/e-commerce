@@ -1,0 +1,51 @@
+<div class="bg-surface border border-border rounded-xl shadow-sm hover:shadow-lg transition-shadow duration-300 group flex flex-col h-full cursor-pointer overflow-hidden p-4" [routerLink]="['/products', product.id]">
+  
+  <!-- Product Image Container -->
+  <div class="relative h-48 w-full bg-white rounded-md overflow-hidden mb-4 flex items-center justify-center">
+    <img [src]="product.image" [alt]="product.title" class="object-contain h-full w-full group-hover:scale-105 transition-transform duration-300 mix-blend-multiply" />
+    
+    <!-- Discount Badge -->
+    @if (product.originalPrice) {
+      <div class="absolute top-2 left-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded shadow-sm">
+        Sale
+      </div>
+    }
+  </div>
+
+  <!-- Product Details -->
+  <div class="flex flex-col flex-grow">
+    <!-- Category & Brand -->
+    <div class="flex justify-between items-center mb-1">
+      <span class="text-xs uppercase tracking-wider text-primary-text opacity-50">{{ product.category }}</span>
+      <span class="text-xs font-medium text-primary">{{ product.brand }}</span>
+    </div>
+
+    <!-- Title -->
+    <h3 class="text-sm font-semibold text-primary-text group-hover:text-primary group-hover:blur-[0.5px] line-clamp-2 mb-2 flex-grow transition-all duration-200" [title]="product.title">
+      {{ product.title }}
+    </h3>
+
+    <!-- Rating -->
+    <div class="flex items-center mb-3">
+      <div class="flex text-amber-500 text-xs">
+        @for (star of stars; track star) {
+          <i class="pi" [ngClass]="star <= product.rating.rate ? 'pi-star-fill' : 'pi-star'"></i>
+        }
+      </div>
+      <span class="text-xs text-primary-text opacity-60 ml-2">({{ product.rating.count }})</span>
+    </div>
+
+    <!-- Price and Action -->
+    <div class="flex items-end justify-between mt-auto pt-2 border-t border-border">
+      <div>
+        <div class="text-lg font-bold text-primary-text group-hover:text-primary group-hover:blur-[0.5px] transition-all duration-200">{{ product.price | currency }}</div>
+        @if (product.originalPrice) {
+          <div class="text-xs text-primary-text opacity-50 line-through">{{ product.originalPrice | currency }}</div>
+        }
+      </div>
+      
+      <p-button icon="pi pi-cart-plus" size="small" [rounded]="true" [text]="false" (onClick)="onAddToCart($event)"
+        styleClass="!bg-primary !border-primary hover:!bg-primary/90 text-white transition-colors duration-200"></p-button>
+    </div>
+  </div>
+</div>

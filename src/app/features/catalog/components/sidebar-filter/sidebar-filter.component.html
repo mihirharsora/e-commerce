@@ -1,0 +1,42 @@
+<div class="bg-surface rounded-xl border border-border p-5 sticky top-24">
+  <div class="flex justify-between items-center mb-6">
+    <h3 class="font-bold text-primary-text">Filters</h3>
+    <button class="text-xs text-primary hover:underline" (click)="catalogService.clearFilters()">Clear All</button>
+  </div>
+
+  <!-- Categories -->
+  <div class="mb-8">
+    <h4 class="font-semibold text-sm text-primary-text mb-3 uppercase tracking-wider">Categories</h4>
+    <div class="space-y-3">
+      @for (category of categories; track category) {
+        <div class="flex items-center">
+          <p-checkbox 
+            [name]="'category'" 
+            [value]="category" 
+            [ngModel]="activeFilters().categories" 
+            (onChange)="toggleCategory(category)"
+            [inputId]="category"></p-checkbox>
+          <label [for]="category" class="ml-2 text-sm text-primary-text opacity-80 cursor-pointer">{{ category }}</label>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Brands -->
+  <div>
+    <h4 class="font-semibold text-sm text-primary-text mb-3 uppercase tracking-wider">Brands</h4>
+    <div class="space-y-3 max-h-64 overflow-y-auto pr-2">
+      @for (brand of brands(); track brand) {
+        <div class="flex items-center">
+          <p-checkbox 
+            [name]="'brand'" 
+            [value]="brand" 
+            [ngModel]="activeFilters().brands" 
+            (onChange)="toggleBrand(brand)"
+            [inputId]="brand"></p-checkbox>
+          <label [for]="brand" class="ml-2 text-sm text-primary-text opacity-80 cursor-pointer">{{ brand }}</label>
+        </div>
+      }
+    </div>
+  </div>
+</div>

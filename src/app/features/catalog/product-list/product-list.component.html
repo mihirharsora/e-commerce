@@ -1,0 +1,94 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  
+  <!-- Breadcrumbs & Top Bar -->
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+    <div>
+      <!-- Custom Breadcrumb for styling control -->
+      <nav class="flex text-sm text-primary-text opacity-70 mb-2" aria-label="Breadcrumb">
+        <ol class="inline-flex items-center space-x-1 md:space-x-3">
+          <li class="inline-flex items-center">
+            <a routerLink="/" class="inline-flex items-center hover:text-primary transition-colors">
+              <i class="pi pi-home mr-2"></i> Home
+            </a>
+          </li>
+          <li>
+            <div class="flex items-center">
+              <i class="pi pi-chevron-right text-xs mx-2"></i>
+              <span class="text-primary-text">Products</span>
+            </div>
+          </li>
+        </ol>
+      </nav>
+      <h1 class="text-3xl font-bold text-primary-text">All Products</h1>
+      <p class="text-sm text-primary-text opacity-60 mt-1">Showing {{ products().length }} results</p>
+    </div>
+
+    <div class="flex items-center space-x-4 w-full md:w-auto">
+      <p-iconfield class="w-full md:w-64">
+        <p-inputicon class="pi pi-search"></p-inputicon>
+        <input type="text" pInputText placeholder="Search..." class="w-full" [ngModel]="activeFilters().searchQuery" (input)="onSearchChange($event)"/>
+      </p-iconfield>
+      
+      <p-autocomplete [dropdown]="true" [suggestions]="filteredSortOptions" (completeMethod)="filterSortOptions($event)" [(ngModel)]="selectedSort" optionLabel="label" placeholder="Sort by..." inputStyleClass="w-48"></p-autocomplete>
+    </div>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-8">
+    
+    <!-- Sidebar -->
+    <div class="hidden md:block md:w-1/4 lg:w-1/5">
+      <app-sidebar-filter></app-sidebar-filter>
+    </div>
+
+    <!-- Main Content -->
+    <div class="w-full md:w-3/4 lg:w-4/5">
+      
+      <!-- Active Filters Chips -->
+      @if (activeFilters().categories.length > 0 || activeFilters().brands.length > 0) {
+        <div class="flex flex-wrap items-center gap-2 mb-6 p-3 bg-section rounded-lg border border-border">
+          <span class="text-sm text-primary-text opacity-70 mr-2">Active Filters:</span>
+          
+          @for (cat of activeFilters().categories; track cat) {
+            <p-chip [label]="cat" removable="true" (onRemove)="removeCategoryFilter(cat)" styleClass="bg-white border border-border text-xs"></p-chip>
+          }
+          @for (brand of activeFilters().brands; track brand) {
+            <p-chip [label]="brand" removable="true" (onRemove)="removeBrandFilter(brand)" styleClass="bg-white border border-border text-xs"></p-chip>
+          }
+
+          <button class="text-xs text-primary ml-auto hover:underline" (click)="catalogService.clearFilters()">Clear All</button>
+        </div>
+      }
+
+      <!-- Grid -->
+      @if (products().length > 0) {
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+          @for (product of paginatedProducts(); track product.id) {
+            @defer (on viewport) {
+              <app-product-card [product]="product" (addToCart)="onAddToCart($event)"></app-product-card>
+            } @placeholder {
+              <div class="h-[400px] w-full bg-section rounded-xl border border-border animate-pulse"></div>
+            }
+          }
+        </div>
+        
+        <div class="mt-8 flex justify-center">
+          <p-paginator 
+            (onPageChange)="onPageChange($event)" 
+            [first]="first()" 
+            [rows]="rows()" 
+            [totalRecords]="products().length" 
+            [rowsPerPageOptions]="[12, 24, 36]">
+          </p-paginator>
+        </div>
+      } @else {
+        <div class="flex flex-col items-center justify-center py-20 bg-section rounded-xl border border-border outline-dashed outline-2 outline-border/50">
+          <i class="pi pi-search text-5xl text-primary-text opacity-20 mb-4"></i>
+          <h3 class="text-xl font-bold text-primary-text mb-2">No products found</h3>
+          <p class="text-primary-text opacity-60 text-center max-w-md">We couldn't find anything matching your current filters. Try removing some filters or searching for something else.</p>
+          <button pButton label="Clear Filters" severity="secondary" class="mt-6" (click)="catalogService.clearFilters()"></button>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>

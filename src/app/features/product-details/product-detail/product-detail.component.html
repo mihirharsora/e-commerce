@@ -1,0 +1,120 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" *ngIf="product">
+  
+  <!-- Breadcrumb -->
+  <nav class="flex text-sm text-primary-text opacity-70 mb-8" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+      <li class="inline-flex items-center">
+        <a routerLink="/" class="inline-flex items-center hover:text-primary transition-colors"><i class="pi pi-home mr-2"></i> Home</a>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <i class="pi pi-chevron-right text-xs mx-2"></i>
+          <a routerLink="/products" class="hover:text-primary transition-colors">Products</a>
+        </div>
+      </li>
+      <li>
+        <div class="flex items-center">
+          <i class="pi pi-chevron-right text-xs mx-2"></i>
+          <span class="text-primary-text truncate max-w-[200px]">{{ product.title }}</span>
+        </div>
+      </li>
+    </ol>
+  </nav>
+
+  <!-- Product Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+    
+    <!-- Left Column: Images -->
+    <div>
+      <div class="bg-white border border-border rounded-2xl shadow-sm p-8 mb-4 h-96 md:h-[500px] flex items-center justify-center">
+        <img [src]="activeImage" [alt]="product.title" class="object-contain h-full w-full mix-blend-multiply" />
+      </div>
+
+    </div>
+
+    <!-- Right Column: Info -->
+    <div class="flex flex-col">
+      <span class="text-xs uppercase tracking-wider text-primary-text opacity-50 mb-2">{{ product.category }}</span>
+      <span class="text-primary font-bold text-lg mb-2">{{ product.brand }}</span>
+      <h1 class="text-3xl md:text-4xl font-bold text-primary-text mb-4">{{ product.title }}</h1>
+      
+      <!-- Rating -->
+      <div class="flex items-center mb-6">
+        <div class="flex text-amber-500 text-sm">
+          @for (star of stars; track star) {
+            <i class="pi" [ngClass]="star <= product.rating.rate ? 'pi-star-fill' : 'pi-star'"></i>
+          }
+        </div>
+        <span class="text-sm text-primary-text opacity-60 ml-2">{{ product.rating.rate }} ({{ product.rating.count }} reviews)</span>
+      </div>
+
+      <!-- Price -->
+      <div class="flex items-end mb-6">
+        <span class="text-4xl font-bold text-primary-text">{{ product.price | currency }}</span>
+        @if (product.originalPrice) {
+          <span class="text-lg text-primary-text opacity-50 line-through ml-3 mb-1">{{ product.originalPrice | currency }}</span>
+          <span class="ml-4 mb-1 bg-red-100 text-red-600 px-2 py-0.5 rounded text-sm font-bold border border-red-200">
+            -{{ ((product.originalPrice - product.price) / product.originalPrice * 100) | number:'1.0-0' }}%
+          </span>
+        }
+      </div>
+
+      <!-- Stock Status -->
+      <div class="mb-8">
+        @if (product.stock > 10) {
+          <span class="inline-flex items-center text-white bg-primary px-3 py-1 rounded-full text-sm font-medium">
+            <i class="pi pi-check-circle mr-2"></i> In Stock
+          </span>
+        } @else if (product.stock > 0 && product.stock <= 10) {
+          <span class="inline-flex items-center text-amber-600 bg-amber-50 px-3 py-1 rounded-full text-sm font-medium border border-amber-200">
+            <i class="pi pi-exclamation-triangle mr-2"></i> Low Stock - Only {{ product.stock }} left
+          </span>
+        } @else {
+          <span class="inline-flex items-center text-red-600 bg-red-50 px-3 py-1 rounded-full text-sm font-medium border border-red-200">
+            <i class="pi pi-times-circle mr-2"></i> Out of Stock
+          </span>
+        }
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-4 mb-8">
+        <app-quantity-selector [(quantity)]="selectedQuantity" [max]="product.stock"></app-quantity-selector>
+        
+        <p-button label="Add to Cart" icon="pi pi-shopping-cart" size="large" class="flex-grow" styleClass="w-full !bg-primary !border-primary hover:!bg-primary/90 font-semibold" [disabled]="product.stock === 0" (onClick)="onAddToCart()"></p-button>
+        <p-button icon="pi pi-heart" variant="outlined" size="large" styleClass="!text-primary !border-primary hover:!bg-primary/10"></p-button>
+      </div>
+
+      <!-- Description Accordion / Using PrimeNG or Tailwind -->
+      <div class="border border-border rounded-xl overflow-hidden mt-auto bg-surface">
+        <div class="p-4 border-b border-border bg-section">
+          <h3 class="font-bold text-primary-text">Product Description</h3>
+        </div>
+        <div class="p-4 text-primary-text opacity-80 leading-relaxed text-sm">
+          {{ product.description }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  @if (relatedProducts.length > 0) {
+    <div class="border-t border-border pt-12">
+      <h2 class="text-2xl font-bold text-text mb-8">Related Products</h2>
+      @defer (on viewport) {
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          @for (rel of relatedProducts; track rel.id) {
+            <app-product-card [product]="rel" (addToCart)="onRelatedAddToCart($event)"></app-product-card>
+          }
+        </div>
+      } @placeholder {
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="h-[350px] bg-section rounded-xl animate-pulse"></div>
+          <div class="h-[350px] bg-section rounded-xl animate-pulse hidden sm:block"></div>
+          <div class="h-[350px] bg-section rounded-xl animate-pulse hidden lg:block"></div>
+          <div class="h-[350px] bg-section rounded-xl animate-pulse hidden lg:block"></div>
+        </div>
+      }
+    </div>
+  }
+</div>

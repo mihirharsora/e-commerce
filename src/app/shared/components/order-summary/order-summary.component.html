@@ -1,0 +1,59 @@
+<div class="bg-surface border border-border rounded-xl shadow-sm p-6 sticky top-24">
+  <h2 class="text-xl font-bold text-primary-text mb-6">Order Summary</h2>
+
+  <!-- Financial Breakdown -->
+  <div class="space-y-4 mb-6 text-sm">
+    <div class="flex justify-between text-primary-text opacity-80">
+      <span>Subtotal</span>
+      <span class="font-medium">{{ subtotal | currency }}</span>
+    </div>
+    
+    <div class="flex justify-between text-primary-text opacity-80">
+      <span>Tax (8%)</span>
+      <span class="font-medium">{{ tax | currency }}</span>
+    </div>
+    
+    <div class="flex justify-between text-primary-text opacity-80">
+      <span>Shipping</span>
+      <span class="font-medium text-emerald-600">
+        @if (shipping === 0) {
+          Free
+        } @else {
+          {{ shipping | currency }}
+        }
+      </span>
+    </div>
+  </div>
+
+  <div class="border-t border-border pt-4 mb-6">
+    <div class="flex justify-between text-lg font-bold text-primary-text">
+      <span>Total</span>
+      <span>{{ total | currency }}</span>
+    </div>
+  </div>
+
+  <!-- Free Shipping Progress -->
+  @if (shipping > 0) {
+    <div class="mb-6">
+      <div class="flex justify-between text-xs text-primary-text opacity-70 mb-2">
+        <span>Add {{ (100 - subtotal) | currency }} more for FREE shipping</span>
+      </div>
+      <p-progressbar [value]="freeShippingProgress" [showValue]="false" class="h-2" styleClass="h-2 rounded-full"></p-progressbar>
+    </div>
+  } @else {
+    <div class="mb-6 p-3 bg-emerald-50 border border-emerald-100 rounded-lg flex items-center text-emerald-700 text-sm">
+      <i class="pi pi-check-circle mr-2"></i> You've unlocked free shipping!
+    </div>
+  }
+
+  <!-- Actions -->
+  @if (showCheckoutButton) {
+    <div class="space-y-3">
+      <p-button [label]="buttonLabel" [icon]="buttonIcon" severity="primary" class="w-full" styleClass="w-full" [routerLink]="checkoutRoute" (onClick)="onActionClick()"></p-button>
+      
+      <div class="text-center">
+        <a routerLink="/products" class="inline-block mt-2 text-sm text-primary hover:underline font-medium">Continue Shopping</a>
+      </div>
+    </div>
+  }
+</div>

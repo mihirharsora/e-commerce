@@ -1,0 +1,64 @@
+<footer class="bg-section border-t border-border mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      
+      <!-- Company Info -->
+      <div class="space-y-4">
+        <div class="flex items-center">
+          <i class="pi pi-cart-plus text-primary text-2xl mr-2"></i>
+          <span class="text-xl font-bold text-primary-text">ShopEase</span>
+        </div>
+        <p class="text-sm opacity-80 leading-relaxed text-primary-text">
+          Your ultimate destination for premium products. Experience quality, style, and convenience all in one place.
+        </p>
+        <div class="flex space-x-4 pt-2">
+          <a href="#" class="text-primary-text opacity-70 hover:opacity-100 transition-opacity"><i class="pi pi-facebook text-xl"></i></a>
+          <a href="#" class="text-primary-text opacity-70 hover:opacity-100 transition-opacity"><i class="pi pi-twitter text-xl"></i></a>
+          <a href="#" class="text-primary-text opacity-70 hover:opacity-100 transition-opacity"><i class="pi pi-instagram text-xl"></i></a>
+        </div>
+      </div>
+
+      <!-- Shop Links -->
+      <div>
+        <h3 class="text-sm font-semibold text-primary-text tracking-wider uppercase mb-4">Shop</h3>
+        <ul class="space-y-3">
+          <li><a routerLink="/products" class="text-sm text-primary-text opacity-80 hover:text-primary transition-colors">All Products</a></li>
+          <li><a routerLink="/products" [queryParams]="{ category: 'Electronics' }" class="text-sm text-primary-text opacity-80 hover:text-primary transition-colors">Electronics</a></li>
+          <li><a routerLink="/products" [queryParams]="{ category: 'Clothing' }" class="text-sm text-primary-text opacity-80 hover:text-primary transition-colors">Clothing</a></li>
+          <li><a routerLink="/products" [queryParams]="{ category: 'Jewelry' }" class="text-sm text-primary-text opacity-80 hover:text-primary transition-colors">Jewelry</a></li>
+        </ul>
+      </div>
+
+      <!-- Support Links -->
+      <div>
+        <h3 class="text-sm font-semibold text-primary-text tracking-wider uppercase mb-4">Support</h3>
+        <ul class="space-y-3">
+          <li><a href="#" class="text-sm text-primary-text opacity-80 hover:text-primary transition-colors">Help Center</a></li>
+          <li><a href="#" class="text-sm text-primary-text opacity-80 hover:text-primary transition-colors">Track Order</a></li>
+          <li><a href="#" class="text-sm text-primary-text opacity-80 hover:text-primary transition-colors">Returns & Refunds</a></li>
+          <li><a href="#" class="text-sm text-primary-text opacity-80 hover:text-primary transition-colors">Shipping Info</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h3 class="text-sm font-semibold text-primary-text tracking-wider uppercase mb-4">Contact Us</h3>
+        <ul class="space-y-3 text-sm text-primary-text opacity-80">
+          <li class="flex items-center"><i class="pi pi-map-marker mr-3"></i> 123 Commerce St, NY 10001</li>
+          <li class="flex items-center"><i class="pi pi-envelope mr-3"></i> support&#64;shopease.com</li>
+          <li class="flex items-center"><i class="pi pi-phone mr-3"></i> +1 (555) 123-4567</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center text-sm text-primary-text opacity-60">
+      <p>&copy; {{ currentYear }} ShopEase Inc. All rights reserved.</p>
+      <div class="flex space-x-6 mt-4 md:mt-0">
+        <a href="#" class="hover:underline">Privacy Policy</a>
+        <a href="#" class="hover:underline">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
